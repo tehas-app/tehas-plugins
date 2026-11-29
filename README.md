@@ -59,3 +59,8 @@ added by a maintainer, by hand.
 | `needs` | The releases it needs: `tehas`, and `industry` or `obeya` when it draws in their pages |
 | `state` | `building` or `vetted` |
 | `vetted` | For a vetted plugin: `{"commit", "manifest_sha256", "at", "by"}`. Pin this commit |
+
+## Licence
+
+This list is Apache-2.0, in `LICENSE` and `NOTICE`. Each plugin keeps
+its own licence.
