@@ -30,15 +30,18 @@ A plugin is listed as `vetted` at one commit, when:
 - the tehas maintainers wrote it, or read every line of that commit;
 - its manifest passes `tehas plugin check`, and every grant it asks for is
   one a person can weigh in `tehas plugin review`;
-- its image builds from that commit with no network, its base images pinned
-  by digest;
+- its release package was built from that commit, and matches it by sha256;
 - it ran on a factory host at that commit, under its grants.
 
 A new commit is not vetted until it is checked again. Grants are given for a
 commit, so a factory that pins the vetted commit gets what was vetted.
 
 `building` means the plugin is written and its tests pass, but it has not
-run on a host: no plugin runs before tehas 2.1.
+run on a host: no tehas release runs a plugin with a view yet, and 2.5 is
+planned to be the first.
+
+`released` means the plugin comes with tehas itself: each tehas release pins
+one version of it by its sha256, and there is nothing to install.
 
 ## Not a submission queue
 
@@ -54,10 +57,10 @@ added by a maintainer, by hand.
 | `name` | The plugin's name, as in its manifest and in `TEHAS_PLUGINS` |
 | `about` | What it does, in one line |
 | `repo` | Its repository, or `null` while it is not public |
-| `asks` | The grants its manifest asks for |
+| `asks` | The grants its manifest asks for. Where `repo` is `null` they are those of the plugin's first draft, brought up to date when it becomes public |
 | `model` | Whether it uses the factory's model |
 | `needs` | The releases it needs: `tehas`, and `industry` or `obeya` when it draws in their pages |
-| `state` | `building` or `vetted` |
+| `state` | `building`, `vetted` or `released` |
 | `vetted` | For a vetted plugin: `{"commit", "manifest_sha256", "at", "by"}`. Pin this commit |
 
 ## Licence
